@@ -1,5 +1,5 @@
 import { api } from './api.js'
-import { listarTodasPaginas } from './atividades.js'
+import { listarTodasPaginas } from './paginacao.js'
 
 export async function obterDetalheProjeto(idProjeto) {
   const projeto = await api.obterProjeto(idProjeto)

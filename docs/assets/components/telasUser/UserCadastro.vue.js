@@ -148,7 +148,7 @@ return (_ctx, _cache) => {
             tabindex: "-1",
             "aria-describedby": "mensagem-confirmacao"
           }, "Cadastro recebido", 512 /* NEED_PATCH */),
-          _cache[11] || (_cache[11] = _createElementVNode("p", { id: "mensagem-confirmacao" }, "Sua conta foi criada. Aguarde a ativação para fazer login.", -1 /* CACHED */)),
+          _cache[11] || (_cache[11] = _createElementVNode("p", { id: "mensagem-confirmacao" }, "Cadastro simulado. Você já pode entrar na demonstração.", -1 /* CACHED */)),
           _cache[12] || (_cache[12] = _createElementVNode("a", {
             class: "primary-button confirmacao-login",
             href: "#login-user"

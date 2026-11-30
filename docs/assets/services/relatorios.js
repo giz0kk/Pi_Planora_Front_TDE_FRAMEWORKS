@@ -1,5 +1,5 @@
 import { api } from './api.js'
-import { listarTodasPaginas } from './atividades.js'
+import { listarTodasPaginas } from './paginacao.js'
 
 export function listarOpcoesRelatorio({ tipoIniciativa, signal }) {
   const listar = tipoIniciativa === 'programa' ? api.listarProgramas : api.listarProjetos

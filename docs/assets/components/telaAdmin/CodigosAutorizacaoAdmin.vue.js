@@ -30,6 +30,7 @@ const _hoisted_18 = {
 }
 const _hoisted_19 = { class: "codes-card codes-control" }
 
+import { listarTodasPaginas } from '../../services/paginacao.js'
 import AppTable from '../comum/AppTable.vue.js'
 import FeedbackState from '../comum/FeedbackState.vue.js'
 import PageHeading from '../comum/PageHeading.vue.js'
@@ -74,23 +75,11 @@ function dataHora(valor) {
   const data = new Date(valor)
   return Number.isNaN(data.getTime()) ? 'Não informada' : data.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
 }
-async function listarTudo(funcao) {
-  const dados = []
-  let pagina = 1
-  let total = 0
-  do {
-    const resposta = await funcao({ pagina, limite: 100 })
-    dados.push(...resposta.dados)
-    total = resposta.paginacao.total
-    pagina += 1
-  } while (dados.length < total)
-  return dados
-}
 async function carregar() {
   carregando.value = true
   erro.value = ''
   try {
-    const [listaCodigos, listaInstituicoes] = await Promise.all([listarTudo(api.listarCodigosAutorizacao), listarTudo(api.listarInstituicoes)])
+    const [listaCodigos, listaInstituicoes] = await Promise.all([listarTodasPaginas(api.listarCodigosAutorizacao), listarTodasPaginas(api.listarInstituicoes)])
     codigos.value = listaCodigos
     instituicoes.value = listaInstituicoes
     if (!formulario.idInstituicao && instituicoes.value.length) formulario.idInstituicao = String(instituicoes.value[0].idInstituicao)

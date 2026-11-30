@@ -50,6 +50,7 @@ const _hoisted_29 = {
   class: "access-empty-note"
 }
 
+import { listarTodasPaginas } from '../../services/paginacao.js'
 import AppTable from '../comum/AppTable.vue.js'
 import FeedbackState from '../comum/FeedbackState.vue.js'
 import PageHeading from '../comum/PageHeading.vue.js'
@@ -102,18 +103,6 @@ function definirSelecionado(usuario, limparSucesso = true) {
   })
   if (limparSucesso) sucesso.value = ''
 }
-async function listarTudo(funcao) {
-  let pagina = 1
-  let total = 0
-  const dados = []
-  do {
-    const resposta = await funcao({ pagina, limite: 100 })
-    dados.push(...resposta.dados)
-    total = resposta.paginacao.total
-    pagina += 1
-  } while (dados.length < total)
-  return dados
-}
 function buscarComAtraso() {
   clearTimeout(temporizadorBusca)
   temporizadorBusca = setTimeout(() => carregar(), 250)
@@ -124,7 +113,7 @@ async function carregar() {
   try {
     const [listaUsuarios, listaInstituicoes, listaTipos, listaPerfis, listaPermissoes] = await Promise.all([
       carregarTodosUsuarios(),
-      listarTudo(api.listarInstituicoes), listarTudo(api.listarTiposVinculo), listarTudo(api.listarPerfis), listarTudo(api.listarPermissoes)
+      listarTodasPaginas(api.listarInstituicoes), listarTodasPaginas(api.listarTiposVinculo), listarTodasPaginas(api.listarPerfis), listarTodasPaginas(api.listarPermissoes)
     ])
     usuarios.value = listaUsuarios
     instituicoes.value = listaInstituicoes

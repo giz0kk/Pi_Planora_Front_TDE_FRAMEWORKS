@@ -1,5 +1,5 @@
 import { api } from './api.js'
-import { listarTodasPaginas } from './atividades.js'
+import { listarTodasPaginas } from './paginacao.js'
 
 export async function listarResponsaveisDosProgramas({ signal } = {}) {
   const vinculos = await listarTodasPaginas(api.listarResponsaveis, {

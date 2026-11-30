@@ -144,9 +144,9 @@ onUnmounted(() => {
   ativo = false
 })
 const indicadores = computed(() => [
-  { id: 'programas', nome: 'Programas ativos', total: programas.value?.filter(p => p.statusPrograma === 'em_andamento').length, legenda: 'Iniciativas de impacto coletivo' },
-  { id: 'projetos', nome: 'Projetos ativos', total: projetosAtivos.value, legenda: 'Entregas que fazem a diferença' },
-  { id: 'atividades', nome: 'Atividades ativas', total: atividades.value?.filter(a => ['a_fazer', 'em_andamento'].includes(a.statusAtividade)).length, legenda: 'Ações conectadas aos projetos' }
+  { id: 'programas', nome: 'Programas ativos', total: programas.value?.filter(p => p.statusPrograma === 'em_andamento').length, legenda: 'Programas em andamento' },
+  { id: 'projetos', nome: 'Projetos ativos', total: projetosAtivos.value, legenda: 'Projetos em andamento' },
+  { id: 'atividades', nome: 'Atividades ativas', total: atividades.value?.filter(a => ['a_fazer', 'em_andamento'].includes(a.statusAtividade)).length, legenda: 'A fazer ou em andamento' }
 ])
 const progresso = computed(() => {
   const mapa = new Map()
@@ -255,11 +255,7 @@ return (_ctx, _cache) => {
               _createElementVNode("section", _hoisted_5, [
                 _createElementVNode("div", null, [
                   _createElementVNode("h2", null, "Olá, " + _toDisplayString(usuario.value?.nome), 1 /* TEXT */),
-                  _cache[3] || (_cache[3] = _createElementVNode("p", null, [
-                    _createTextVNode("Acompanhe as iniciativas que transformam o nosso futuro."),
-                    _createElementVNode("br"),
-                    _createTextVNode("Explore programas, projetos e atividades com transparência.")
-                  ], -1 /* CACHED */))
+                  _cache[3] || (_cache[3] = _createElementVNode("p", null, "Consulte os programas, projetos e atividades da instituição.", -1 /* CACHED */))
                 ]),
                 _cache[4] || (_cache[4] = _createElementVNode("span", null, [
                   _createElementVNode("svg", { "aria-hidden": "true" }, [
@@ -290,8 +286,7 @@ return (_ctx, _cache) => {
               _createElementVNode("section", _hoisted_9, [
                 _createElementVNode("div", _hoisted_10, [
                   _cache[5] || (_cache[5] = _createElementVNode("div", null, [
-                    _createElementVNode("h2", { id: "titulo-projetos-inicio" }, "Projetos em Andamento"),
-                    _createElementVNode("small", null, "Uma visão rápida do progresso das iniciativas.")
+                    _createElementVNode("h2", { id: "titulo-projetos-inicio" }, "Projetos em Andamento")
                   ], -1 /* CACHED */)),
                   _createVNode(LinkConsulta, {
                     href: "/projetos#projetos-user",

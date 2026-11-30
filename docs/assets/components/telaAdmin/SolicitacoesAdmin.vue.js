@@ -29,6 +29,7 @@ const _hoisted_16 = {
 const _hoisted_17 = ["disabled"]
 const _hoisted_18 = ["disabled"]
 
+import { listarTodasPaginas } from '../../services/paginacao.js'
 import AppTable from '../comum/AppTable.vue.js'
 import FeedbackState from '../comum/FeedbackState.vue.js'
 import PageHeading from '../comum/PageHeading.vue.js'
@@ -67,25 +68,13 @@ function dataHora(valor) {
   const data = new Date(valor)
   return Number.isNaN(data.getTime()) ? 'Não informada' : data.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
 }
-async function listarTudo(funcao) {
-  const dados = []
-  let pagina = 1
-  let total = 0
-  do {
-    const resposta = await funcao({ pagina, limite: 100 })
-    dados.push(...resposta.dados)
-    total = resposta.paginacao.total
-    pagina += 1
-  } while (dados.length < total)
-  return dados
-}
 async function carregar() {
   carregando.value = true
   erro.value = ''
   try {
     const [listaSolicitacoes, listaInstituicoes] = await Promise.all([
       listarSolicitacoes(),
-      listarTudo(api.listarInstituicoes)
+      listarTodasPaginas(api.listarInstituicoes)
     ])
     solicitacoes.value = listaSolicitacoes
     instituicoes.value = listaInstituicoes

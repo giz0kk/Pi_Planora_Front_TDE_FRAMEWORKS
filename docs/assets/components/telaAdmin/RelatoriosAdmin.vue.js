@@ -25,6 +25,7 @@ const _hoisted_18 = { class: "reports-result" }
 const _hoisted_19 = { key: 0 }
 const _hoisted_20 = { key: 1 }
 
+import { listarTodasPaginas } from '../../services/paginacao.js'
 import FeedbackState from '../comum/FeedbackState.vue.js'
 import PageHeading from '../comum/PageHeading.vue.js'
 import StatusChip from '../comum/StatusChip.vue.js'
@@ -79,19 +80,6 @@ function dentroDoPeriodo(valor) {
   return (!filtros.dataInicial || dia >= filtros.dataInicial) && (!filtros.dataFinal || dia <= filtros.dataFinal)
 }
 function nomeUsuario(item) { return [item.nomeUsuario, item.sobrenomeUsuario].filter(Boolean).join(' ') || 'Responsável sem nome' }
-async function listarTudo(funcao, opcoes = {}) {
-  const limite = 100
-  let pagina = 1
-  let total = 0
-  const dados = []
-  do {
-    const resposta = await funcao({ ...opcoes, pagina, limite })
-    dados.push(...resposta.dados)
-    total = resposta.paginacao.total
-    pagina += 1
-  } while (dados.length < total)
-  return dados
-}
 
 function trocarTipo() {
   filtros.idIniciativa = ''
@@ -119,7 +107,7 @@ async function carregarResponsaveis() {
   try {
     const opcoes = { pagina: 1, limite: 100, tipoIniciativa: filtros.tipoIniciativa, statusVinculo: 'em_exercicio' }
     opcoes[filtros.tipoIniciativa === 'programa' ? 'idPrograma' : 'idProjeto'] = filtros.idIniciativa
-    responsaveis.value = await listarTudo(api.listarResponsaveis, opcoes)
+    responsaveis.value = await listarTodasPaginas(api.listarResponsaveis, opcoes)
   } catch (falha) { erro.value = falha.message }
   finally { carregandoResponsaveis.value = false }
 }
@@ -137,17 +125,17 @@ async function gerarPrevia() {
     const iniciativa = iniciativaSelecionada.value
     const id = String(filtros.idIniciativa)
     const projetosDaIniciativa = filtros.tipoIniciativa === 'programa'
-      ? await listarTudo(api.listarProjetos, { idPrograma: id })
+      ? await listarTodasPaginas(api.listarProjetos, { idPrograma: id })
       : [iniciativa]
     const idsProjeto = projetosDaIniciativa.map(projeto => String(projeto.idProjeto))
     const referencias = filtros.tipoIniciativa === 'programa'
       ? [{ idPrograma: id, idProjeto: '' }, ...idsProjeto.map(idProjeto => ({ idPrograma: '', idProjeto }))]
       : [{ idPrograma: '', idProjeto: id }]
     const [atividadesPorProjeto, participacoesPorIniciativa, metasPorIniciativa, atualizacoesPorIniciativa] = await Promise.all([
-      Promise.all(idsProjeto.map(idProjeto => listarTudo(api.listarAtividades, { idProjeto }))),
-      Promise.all(referencias.map(ref => listarTudo(api.listarParticipacoes, ref))),
-      Promise.all(referencias.map(ref => listarTudo(api.listarMetas, ref))),
-      Promise.all(referencias.map(ref => listarTudo(api.listarAtualizacoes, ref)))
+      Promise.all(idsProjeto.map(idProjeto => listarTodasPaginas(api.listarAtividades, { idProjeto }))),
+      Promise.all(referencias.map(ref => listarTodasPaginas(api.listarParticipacoes, ref))),
+      Promise.all(referencias.map(ref => listarTodasPaginas(api.listarMetas, ref))),
+      Promise.all(referencias.map(ref => listarTodasPaginas(api.listarAtualizacoes, ref)))
     ])
     const atividades = atividadesPorProjeto.flat().filter(item => dentroDoPeriodo(item.dataConclusao || item.dataFimPrevista || item.dataInicio))
     const participacoes = participacoesPorIniciativa.flat().filter(item => !item.dataDesligamento && dentroDoPeriodo(item.dataIngresso))
@@ -189,8 +177,8 @@ onMounted(async () => {
   if (!usuario || !usuario.perfis?.includes('administrador')) { navegar('login'); return }
   try {
     const [listaProgramas, listaProjetos] = await Promise.all([
-      listarTudo(api.listarProgramas),
-      listarTudo(api.listarProjetos)
+      listarTodasPaginas(api.listarProgramas),
+      listarTodasPaginas(api.listarProjetos)
     ])
     programas.value = listaProgramas
     projetos.value = listaProjetos

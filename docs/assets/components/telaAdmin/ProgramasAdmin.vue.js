@@ -36,6 +36,7 @@ const _hoisted_28 = ["value"]
 const _hoisted_29 = { class: "program-modal-actions" }
 const _hoisted_30 = ["disabled"]
 
+import { listarTodasPaginas } from '../../services/paginacao.js'
 import AppPagination from '../comum/AppPagination.vue.js'
 import AppTable from '../comum/AppTable.vue.js'
 import FeedbackState from '../comum/FeedbackState.vue.js'
@@ -88,25 +89,12 @@ const status = [
   { valor: 'cancelado', rotulo: 'Cancelado' }
 ]
 
-async function listarTudo(listar, filtros = {}) {
-  const dados = []
-  let numeroPagina = 1
-  let total = Infinity
-  while (dados.length < total) {
-    const resposta = await listar({ ...filtros, pagina: numeroPagina, limite: 100 })
-    dados.push(...resposta.dados)
-    total = resposta.paginacao.total
-    if (!resposta.dados.length) break
-    numeroPagina += 1
-  }
-  return dados
-}
 
 function carregarResumoAtividades() {
   if (!resumoAtividadesPromise) {
     resumoAtividadesPromise = Promise.all([
-      listarTudo(api.listarProjetos),
-      listarTudo(api.listarAtividades)
+      listarTodasPaginas(api.listarProjetos),
+      listarTodasPaginas(api.listarAtividades)
     ]).then(([todosProjetos, todasAtividades]) => {
       const projetoPorId = new Map(todosProjetos.map((projeto) => [String(projeto.idProjeto), String(projeto.idPrograma || '')]))
       const atividadesPorPrograma = {}
@@ -135,7 +123,7 @@ async function carregarProgramas(numeroPagina = pagina.value) {
     })
     const [atividadesPorPrograma, respostasResponsaveis] = await Promise.all([
       carregarResumoAtividades(),
-      Promise.all(resultado.dados.map((programa) => listarTudo(api.listarResponsaveis, {
+      Promise.all(resultado.dados.map((programa) => listarTodasPaginas(api.listarResponsaveis, {
         idPrograma: String(programa.idPrograma), statusVinculo: 'em_exercicio'
       })))
     ])
