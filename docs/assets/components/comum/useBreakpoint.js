@@ -2,7 +2,7 @@ import { onMounted, onUnmounted, ref } from '../../vendor/vue.js'
 
 // Faixas documentadas em styles/tokens.css.
 export function useBreakpoint() {
-  const consulta = window.matchMedia('(min-width: 1024px)')
+  const consulta = window.matchMedia('(min-width: 1200px)')
   const computador = ref(consulta.matches)
 
   function atualizar(evento) {

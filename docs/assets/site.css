@@ -1033,7 +1033,7 @@ a { color: inherit; }
   :where(.consulta-usuario) :is(a, button, input, select, summary) { transition: none; }
 }
 
-@media screen and (width < 1024px) {
+@media screen and (width < 1200px) {
   body:has(.app-sidebar--gaveta[open]) {
     overflow: hidden;
     overscroll-behavior: none;
@@ -1049,7 +1049,8 @@ a { color: inherit; }
     padding-inline: max(var(--planora-recuo-cabecalho-movel), env(safe-area-inset-left))
       max(var(--planora-recuo-cabecalho-movel), env(safe-area-inset-right));
     padding-block-start: env(safe-area-inset-top);
-    box-sizing: content-box;
+    box-sizing: border-box;
+    min-block-size: calc(var(--planora-altura-cabecalho) + env(safe-area-inset-top));
   }
 
   #app .app-header__inicio,
@@ -1094,6 +1095,8 @@ a { color: inherit; }
     display: inline-flex;
     align-items: center;
   }
+  #app .auth-footer-option { align-items: center; }
+  #app .auth-form > .demo-recuperacao { justify-content: center; }
   #app .app-header__marca { min-block-size: var(--planora-altura-toque); }
   #app :is(a[href], button, summary):focus-visible {
     outline: var(--planora-contorno) solid var(--planora-foco-admin);
@@ -1145,10 +1148,26 @@ a { color: inherit; }
   #app .reports-preview-header > div { flex-wrap: wrap; }
 }
 
+@media screen and (640px < width < 1200px) {
+  #app .cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #app .admin-lower-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #app .app-content > .app-page-heading { gap: var(--planora-espaco-3); }
+}
+
 @media screen and (width <= 640px) {
   html:has(.grade-calendario) { scrollbar-width: thin; }
 
-  #app .app-header { height: var(--planora-altura-cabecalho-consulta-movel); }
+  #app .app-header {
+    height: auto;
+    min-block-size: calc(var(--planora-altura-cabecalho-consulta-movel) + env(safe-area-inset-top));
+  }
+  #app .auth-footer-option { flex-direction: column; gap: 0; }
+  #app .auth-card__footer { justify-items: center; }
+  #app .auth-card .register-top { gap: .5rem; }
+  #app .app-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; column-gap: .25rem; }
+  #app .app-breadcrumb a[href] { min-inline-size: auto; }
+  #app .app-table > table:not(.grade-calendario) { inline-size: 100%; }
+
   #app .app-header__identidade { display: none; }
   #app .notificacoes { position: static; margin-inline-end: 0; }
   #app .painel-notificacoes {
@@ -1323,10 +1342,11 @@ a { color: inherit; }
   #app .grade-calendario td { padding-inline: 0; text-align: center; }
   #app .grade-calendario td { padding-block: 0; border-inline: 0; }
   #app .grade-calendario .dia {
+    min-inline-size: 0;
+    inline-size: 100%;
     display: grid;
     justify-items: center;
     align-content: start;
-    min-inline-size: 0;
     min-block-size: calc(var(--planora-altura-toque) + var(--planora-espaco-2));
     padding: var(--planora-espaco-1) 0;
     box-shadow: inset calc(-1 * var(--planora-borda-fina)) 0 var(--planora-borda);
@@ -1341,6 +1361,15 @@ a { color: inherit; }
     font-size: var(--planora-fonte-legenda);
   }
   #app .grade-calendario :is(.etiqueta, .mais-eventos) { display: none; }
+}
+
+@media screen and (min-width: 1600px) {
+  #app .app-content {
+    inline-size: 100%;
+    max-inline-size: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(2rem, 3vw, 4rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
