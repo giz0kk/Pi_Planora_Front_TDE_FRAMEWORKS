@@ -1,0 +1,86 @@
+import { createElementVNode as _createElementVNode, unref as _unref, withModifiers as _withModifiers, openBlock as _openBlock, createElementBlock as _createElementBlock } from "../../vendor/vue.js"
+
+const _hoisted_1 = { class: "auth-page" }
+const _hoisted_2 = {
+  class: "auth-card",
+  "aria-labelledby": "titulo-login"
+}
+const _hoisted_3 = {
+  class: "brand",
+  href: "#login-user",
+  "aria-label": "Planora — início"
+}
+const _hoisted_4 = ["src"]
+const _hoisted_5 = { class: "auth-card__footer" }
+const _hoisted_6 = { class: "auth-footer-option" }
+
+const logo = new URL("../../assets/icons/logo.svg",import.meta.url).href
+import { useAuth } from '../../stores/auth.js'
+
+
+const componente = {
+  __name: 'UserLogin',
+  emits: ['navegar'],
+  setup(__props, { emit: __emit }) {
+
+const emit = __emit
+const auth = useAuth()
+
+async function entrar() {
+  await auth.loginUsuario()
+  emit('navegar', 'inicio-user')
+}
+
+return (_ctx, _cache) => {
+  return (_openBlock(), _createElementBlock("main", _hoisted_1, [
+    _cache[7] || (_cache[7] = _createElementVNode("div", {
+      class: "auth-decoration auth-decoration--left",
+      "aria-hidden": "true"
+    }, null, -1 /* CACHED */)),
+    _cache[8] || (_cache[8] = _createElementVNode("div", {
+      class: "auth-decoration auth-decoration--right",
+      "aria-hidden": "true"
+    }, null, -1 /* CACHED */)),
+    _createElementVNode("section", _hoisted_2, [
+      _createElementVNode("a", _hoisted_3, [
+        _createElementVNode("img", {
+          src: _unref(logo),
+          alt: "",
+          class: "brand__symbol"
+        }, null, 8 /* PROPS */, _hoisted_4),
+        _cache[1] || (_cache[1] = _createElementVNode("span", null, "Planora", -1 /* CACHED */))
+      ]),
+      _cache[5] || (_cache[5] = _createElementVNode("h1", { id: "titulo-login" }, "Acesse sua conta", -1 /* CACHED */)),
+      _cache[6] || (_cache[6] = _createElementVNode("p", { class: "auth-card__intro" }, "Explore a área de usuário com dados de exemplo. O acesso é livre.", -1 /* CACHED */)),
+      _createElementVNode("div", { class: "auth-form" }, [
+        _createElementVNode("button", {
+          class: "primary-button",
+          type: "button",
+          onClick: entrar
+        }, "Entrar na demonstração"),
+        _cache[2] || (_cache[2] = _createElementVNode("a", {
+          class: "demo-recuperacao",
+          href: "#recuperacao-user"
+        }, "Ver recuperação de senha", -1 /* CACHED */))
+      ]),
+      _createElementVNode("footer", _hoisted_5, [
+        _cache[4] || (_cache[4] = _createElementVNode("div", { class: "auth-footer-option" }, [
+          _createElementVNode("span", null, "Ainda não tem uma conta?"),
+          _createElementVNode("a", { href: "#cadastro-user" }, "Cadastre-se aqui")
+        ], -1 /* CACHED */)),
+        _createElementVNode("div", _hoisted_6, [
+          _cache[3] || (_cache[3] = _createElementVNode("span", null, "Acessar como administrador?", -1 /* CACHED */)),
+          _createElementVNode("a", {
+            href: "#login",
+            onClick: _cache[0] || (_cache[0] = _withModifiers($event => (emit('navegar', 'login')), ["prevent"]))
+          }, "Entrar como administrador")
+        ])
+      ])
+    ])
+  ]))
+}
+}
+
+}
+componente.__scopeId="data-v-6e3fd546"
+export default componente
